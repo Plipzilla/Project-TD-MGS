@@ -352,6 +352,7 @@ sprite_frames = SubResource("SpriteFrames_vwsdk")
 animation = &"sneak"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 shape = SubResource("CircleShape2D_mvgw4")
 
 [node name="States" type="Node" parent="."]

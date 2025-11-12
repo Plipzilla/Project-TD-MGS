@@ -1,0 +1,69 @@
+[gd_scene load_steps=10 format=3 uid="uid://c58n1iqekjb3x"]
+
+[ext_resource type="Script" uid="uid://dbw3hm5llqho5" path="res://Components/door_01.gd" id="1_xnwoh"]
+[ext_resource type="Texture2D" uid="uid://c6nnypnhuf1m3" path="res://Assets/Variety Pack/Walls/Wall-Dirt_04-64x64.png" id="2_ec2nv"]
+[ext_resource type="Texture2D" uid="uid://jtbrqa3jcdj7" path="res://Assets/Variety Pack/Floors/Floor - Glass 1 64x64.png" id="3_xnwoh"]
+[ext_resource type="Texture2D" uid="uid://ci1gs3g5kqbey" path="res://Assets/Variety Pack/Floors/Floor-Grass_02-64x64.png" id="4_ec2nv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wyie3"]
+atlas = ExtResource("3_xnwoh")
+region = Rect2(256, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrr3w"]
+atlas = ExtResource("4_ec2nv")
+region = Rect2(384, 128, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k77to"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wyie3")
+}],
+"loop": true,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rrr3w")
+}],
+"loop": true,
+"name": &"open",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7uiro"]
+size = Vector2(529, 181)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6gteo"]
+size = Vector2(808, 394)
+
+[node name="door" type="Area2D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_xnwoh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_ec2nv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Sprite2D"]
+scale = Vector2(7.0400004, 7.0400004)
+sprite_frames = SubResource("SpriteFrames_k77to")
+animation = &"closed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-8.5, 29.5)
+shape = SubResource("RectangleShape2D_7uiro")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-12, 187)
+shape = SubResource("RectangleShape2D_6gteo")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
